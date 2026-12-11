@@ -1,0 +1,102 @@
+FROM quay.io/fedora/fedora:latest
+
+RUN <<EOF
+    set -e
+
+    dnf upgrade --refresh -y
+    dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
+    dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' -y terra-release
+
+    # bubblewrap, iptables-nft, slirp4netns: depended by VS Code Agent Sandbox
+    # fd-find, ripgrep: depended by Pi
+    # file: recognize file types
+    # gettext: depended by PackageKit-command-not-found
+    # libatomic: depended by Node.js
+    # mupdf, poppler-utils: PDF
+    # nvm: Node.js
+    # openssl: depended by npm
+    # rustup: Rust
+    # uv: Python
+    # vim-nox: replace Vi with the full Vim
+    # wget: wget
+    # zip: zip
+    dnf install -y \
+        7zip \
+        7zip-reduced \
+        7zip-standalone \
+        7zip-standalone-all \
+        adobe-source-han-sans-vf-otc-fonts \
+        adobe-source-han-serif-vf-otc-fonts \
+        bash-completion \
+        bubblewrap \
+        ed \
+        fd-find \
+        fish \
+        gettext \
+        git \
+        golang \
+        iproute \
+        iptables-nft \
+        iputils \
+        jq \
+        libatomic \
+        libicu \
+        lsof \
+        man-db \
+        mupdf \
+        nano \
+        net-tools \
+        nvm \
+        openssl \
+        PackageKit-command-not-found \
+        poppler-utils \
+        procps-ng \
+        python3-ipykernel \
+        ripgrep \
+        rsync \
+        rustup \
+        slirp4netns \
+        socat \
+        strace \
+        tini \
+        typst \
+        util-linux \
+        uv \
+        vim-enhanced \
+        wget \
+        which \
+        zip \
+        zsh
+
+    useradd -G wheel -m -u 1000 user
+    echo 'user ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/user
+    chmod 0440 /etc/sudoers.d/user
+
+    # VS Code forwards $DISPLAY and $WAYLAND_DISPLAY, which may mess up Pi's clipboard
+    su -l user -c "echo 'unset DISPLAY WAYLAND_DISPLAY' >>~/.bashrc"
+
+    echo 'Installing Rust...'
+    su -l user -c 'rustup-init -y'
+
+    echo 'Installing Node.js...'
+    su -l user -c 'nvm install --lts'
+
+    echo 'Installing npm...'
+    su -l user -c 'npm install -g npm@latest'
+
+    echo 'Installing Paseo...'
+    su -l user -c 'npm install -g @getpaseo/cli@latest'
+
+    echo 'Installing Pi...'
+    su -l user -c 'npm install -g @earendil-works/pi-coding-agent@latest'
+
+    echo 'Installing pnpm...'
+    su -l user -c 'curl -fsSL https://get.pnpm.io | sh -'
+
+    echo 'Installing omp...'
+    su -l user -c 'curl -fsSL https://omp.sh/install | sh'
+
+    echo 'Cleaning up...'
+    dnf clean all
+    find /tmp -uid 1000 -delete
+EOF
