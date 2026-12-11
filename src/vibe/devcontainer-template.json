@@ -2,6 +2,6 @@
     "id": "vibe",
     "version": "0.0.1",
     "name": "Vibe",
-    "description": "@m13253’s vibe coding sandbox based on Debian",
+    "description": "@m13253’s vibe coding sandbox based on Fedora Linux",
     "platforms": ["Any"]
 }
