@@ -1,6 +1,6 @@
 FROM quay.io/fedora/fedora:latest
 
-RUN <<EOF
+RUN <<'EOF'
     set -e
 
     dnf upgrade --refresh -y
