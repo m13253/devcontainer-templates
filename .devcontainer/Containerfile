@@ -68,12 +68,12 @@ RUN <<EOF
         zip \
         zsh
 
+    echo '# VS Code forwards $DISPLAY and $WAYLAND_DISPLAY, which may mess up Pi'\''s clipboard
+unset DISPLAY WAYLAND_DISPLAY' >/etc/profile.d/unset-display.sh
+
     useradd -G wheel -m -u 1000 user
     echo 'user ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/user
     chmod 0440 /etc/sudoers.d/user
-
-    # VS Code forwards $DISPLAY and $WAYLAND_DISPLAY, which may mess up Pi's clipboard
-    su -l user -c "echo 'unset DISPLAY WAYLAND_DISPLAY' >>~/.bashrc"
 
     echo 'Installing Rust...'
     su -l user -c 'rustup-init -y'
