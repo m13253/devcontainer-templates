@@ -7,9 +7,9 @@ RUN <<'EOF'
     dnf install -y "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
     dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' -y terra-release
 
+    # bash-completion, iproute, jq, libicu, lsof, man-db, nano, net-tools, procps-ng, rsync, socat, strace, util-linux, wget, which, zip, zsh: transcribed from https://github.com/devcontainers/features/blob/main/src/common-utils/main.sh
     # bubblewrap, iptables-nft, slirp4netns: depended by VS Code Agent Sandbox
     # fd-find, ripgrep: depended by Pi
-    # file: recognize file types
     # gettext: depended by PackageKit-command-not-found
     # libatomic: depended by Node.js
     # mupdf, poppler-utils: PDF
@@ -17,9 +17,6 @@ RUN <<'EOF'
     # openssl: depended by npm
     # rustup: Rust
     # uv: Python
-    # vim-nox: replace Vi with the full Vim
-    # wget: wget
-    # zip: zip
     dnf install -y \
         7zip \
         7zip-reduced \
