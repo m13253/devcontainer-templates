@@ -49,6 +49,7 @@ RUN <<'EOF'
         poppler-utils \
         procps-ng \
         python3-ipykernel \
+        python3-pip \
         ripgrep \
         rsync \
         rustup \
