@@ -71,6 +71,18 @@ RUN <<'EOF'
     echo '# VS Code forwards $DISPLAY and $WAYLAND_DISPLAY, which may mess up Pi'\''s clipboard
 unset DISPLAY WAYLAND_DISPLAY' >/etc/profile.d/unset-display.sh
 
+    echo '# Disable Claude Code telemetry
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1' >/etc/profile.d/disable-claude-telemetry.sh
+
+    echo '# Disable GitHub Copilot telemetry
+export DO_NOT_TRACK=true
+export GH_TELEMETRY=false' >/etc/profile.d/disable-copilot-telemetry.sh
+
+    echo '# Disable Mistral Vibe telemetry
+export MISTRAL_SDK_TELEMETRY=false
+export VIBE_DISABLE_EXTERNAL_MONITORING=1
+export VIBE_ENABLE_TELEMETRY=false' >/etc/profile.d/disable-mistral-telemetry.sh
+
     useradd -G wheel -m -u 1000 user
     echo 'user ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/user
     chmod 0440 /etc/sudoers.d/user
