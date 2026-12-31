@@ -92,11 +92,17 @@ export VIBE_ENABLE_TELEMETRY=false' >/etc/profile.d/disable-mistral-telemetry.sh
     echo 'Installing Rust...'
     su -l user -c 'rustup-init -y'
 
+    echo 'Installing Sandlock...'
+    su -l user -c 'cargo install sandlock-cli'
+
     echo 'Installing Node.js...'
     su -l user -c 'nvm install --lts'
 
     echo 'Installing npm...'
     su -l user -c 'npm install -g npm@latest'
+
+    echo 'Installing Mistral Vibe...'
+    su -l user -c 'curl -LsSf https://mistral.ai/vibe/install.sh | bash'
 
     echo 'Installing Paseo...'
     su -l user -c 'npm install -g @getpaseo/cli@latest'
