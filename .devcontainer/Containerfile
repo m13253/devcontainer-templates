@@ -25,14 +25,17 @@ RUN <<'EOF'
         adobe-source-han-sans-vf-otc-fonts \
         adobe-source-han-serif-vf-otc-fonts \
         bash-completion \
+        btop \
         bubblewrap \
         byobu \
         ed \
         fd-find \
+        file \
         fish \
         gettext \
         git \
         golang \
+        htop \
         iproute \
         iptables-nft \
         iputils \
@@ -79,7 +82,6 @@ export DO_NOT_TRACK=true
 export GH_TELEMETRY=false' >/etc/profile.d/disable-copilot-telemetry.sh
 
     echo '# Disable Mistral Vibe telemetry
-export MISTRAL_SDK_TELEMETRY=false
 export VIBE_DISABLE_EXTERNAL_MONITORING=1
 export VIBE_ENABLE_TELEMETRY=false' >/etc/profile.d/disable-mistral-telemetry.sh
 
