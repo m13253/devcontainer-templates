@@ -1,0 +1,6 @@
+# You are probably reading the wrong Git repository.
+# This top-level folder is the Dev Container template.
+# Actual projects are placed inside subfolders.
+/*
+!/.devcontainer/
+!/.gitignore
